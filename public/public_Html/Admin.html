@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Administrador - FerreStock</title>
+  <link rel="stylesheet" href="/styles/Admin.css">
+</head>
+<body>
+  <!-- Encabezado superior -->
+  <header class="header">
+    <div class="logo">FerreStock</div>
+    <h2>Panel de Administración 🛠️</h2>
+    <div class="header-buttons">
+      <button id="perfilBtn" class="btn-perfil">Perfil</button>
+      <button id="logoutBtn" class="btn-logout">Cerrar sesión</button>
+    </div>
+  </header>
+  <!-- Formulario para agregar productos -->
+  <form id="productoForm" enctype="multipart/form-data">
+    <label for="nombre">Nombre del producto</label>
+    <input type="text" id="nombre" required>
+
+    <label for="descripcion">Descripción</label>
+    <input type="text" id="descripcion" required>
+
+    <label for="precio">Precio</label>
+    <input type="number" id="precio" step="0.01" required>
+
+    <label for="cantidad">Cantidad</label>
+    <input type="number" id="cantidad" min="1" required>
+
+    <label for="imagen">Imagen del producto</label>
+    <input type="file" id="imagen" accept="image/*">
+
+    <button type="submit">Agregar producto</button>
+  </form>
+
+  <!-- Lista de productos -->
+  <h3>Productos en venta</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Referencia</th>
+        <th>Imagen</th>
+      </tr>
+    </thead>
+    <tbody id="listaProductos">
+      <!-- Aquí se insertan los productos dinámicamente -->
+    </tbody>
+  </table>
+
+  <!-- ✅ Enlazamos el script de administración -->
+  <script src="/Js/Admin.js"></script>
+</body>
+</html>

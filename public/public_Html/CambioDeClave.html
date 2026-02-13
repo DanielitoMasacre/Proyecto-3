@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cambiar Contraseña - FerreStock</title>
+  <link rel="stylesheet" href="/styles/CambioDeClave.css">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Cambiar Contraseña</h2>
+    <!-- ⚠️ Sin action ni method, el JS maneja el envío -->
+    <form id="cambioClaveForm">
+      <label for="correo">Correo</label>
+      <input type="email" id="correo" name="correo" required>
+
+      <label for="nuevaPassword">Nueva contraseña</label>
+      <input type="password" id="nuevaPassword" name="nuevaPassword" required minlength="6">
+
+      <button type="submit">Actualizar</button>
+    </form>
+  </div>
+
+  <!-- Toast para notificaciones -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ✅ Script que maneja el envío -->
+  <script src="/Js/CambioDeClave.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* Fondo general con degradado y centrado */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenedor principal del login */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.login-box {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+/* Encabezado del login */
+.login-header {
+  margin-bottom: 30px;
+  color: #2a5298;
+}
+
+.login-header h2 {
+  margin: 10px 0 5px;
+  font-size: 26px;
+}
+
+.login-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #555;
+}
+
+/* Grupo de inputs con íconos */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  border-color: #2a5298;
+  outline: none;
+  box-shadow: 0 0 6px rgba(42, 82, 152, 0.4);
+}
+
+/* Opciones adicionales */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.options a {
+  color: #2a5298;
+  text-decoration: none;
+}
+
+.options a:hover {
+  text-decoration: underline;
+}
+
+/* Botón de login */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #2a5298;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #1e3c72;
+}
+
+/* Enlace a registro */
+.enlace-registro {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.enlace-registro a {
+  color: #2a5298;
+  text-decoration: none;
+}
+
+.enlace-registro a:hover {
+  text-decoration: underline;
+}
+
+/* Enlace a cambio de clave */
+.enlace-clave {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.enlace-clave a {
+  color: #2a5298;
+  text-decoration: none;
+}
+
+.enlace-clave a:hover {
+  text-decoration: underline;
+}
+
+/* Toast animado */
+.toast {
+  visibility: hidden;
+  min-width: 250px;
+  background-color: #27ae60;
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  padding: 16px;
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: opacity 0.5s ease, bottom 0.5s ease;
+}
+
+.toast.show {
+  visibility: visible;
+  opacity: 1;
+  bottom: 50px;
+}
