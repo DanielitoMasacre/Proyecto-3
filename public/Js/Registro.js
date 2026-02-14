@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const data = await response.json();
+        if (!response.ok) console.error("Error registro:", data);
 
         if (response.ok) {
           alert(data.message); // Puedes reemplazar esto por un toast animado

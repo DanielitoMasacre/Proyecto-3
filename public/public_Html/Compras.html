@@ -2,16 +2,16 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compras - FerreStock</title>
   <link rel="stylesheet" href="/styles/Compras.css">
 </head>
 <body>
-  <!-- 🔹 Header con título y botones -->
   <header class="header">
     <h1>FerreStock</h1>
     <div class="header-buttons">
-      <button id="carritoBtn">🛒 Carrito</button>
-      <button id="logoutBtn">Cerrar sesión</button>
+      <button id="carritoBtn" class="btn-header">🛒 Carrito <span id="carritoBadge" class="badge">0</span></button>
+      <button id="logoutBtn" class="btn-header">Cerrar sesión</button>
     </div>
   </header>
 
@@ -20,82 +20,67 @@
     <div class="productos-grid" id="listaCompras"></div>
   </main>
 
-  <!-- 🔹 Carrito lateral -->
   <aside id="carritoPanel" class="carrito-panel">
     <h3>🛒 Tu carrito</h3>
     <ul id="carritoLista"></ul>
-    <!-- 🔹 Aquí se mostrará el total -->
     <p id="carritoTotal">Total: USD$ 0.00 (0 productos)</p>
     <button id="finalizarCompraBtn">Finalizar compra</button>
     <button id="vaciarCarritoBtn">Vaciar carrito</button>
     <button id="cerrarCarritoBtn">Cerrar</button>
-
-    <!-- 🔹 Botón de PayPal -->
     <div id="paypal-button-container"></div>
   </aside>
 
-  <!-- Toast para notificaciones -->
+  <!-- Modal -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-icon" id="modalIcon"></div>
+      <p class="modal-mensaje" id="modalMensaje"></p>
+      <button class="modal-btn" id="modalBtn">Aceptar</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
-  <!-- 🔹 Script de PayPal SDK con tu Client ID de Sandbox -->
   <script src="https://www.paypal.com/sdk/js?client-id=AYWDgLGRYS4WAPnnNQxnh_X_xHHzemB2esxEb0b9MRfqxbld0dBrnslk8zY6Rw38yyA0CdMOCYMfvHIz&currency=USD"></script>
-
-  <!-- Tu lógica de compras -->
-  <script src="/Js/compras.js"></script>
-
-  <!-- 🔹 Configuración del botón PayPal -->
+  <script src="/Js/Compras.js"></script>
   <script>
-    paypal.Buttons({
-      createOrder: async () => {
-        // Obtener el total actual del carrito desde el DOM
-        const totalTexto = document.getElementById("carritoTotal").textContent;
-        // Extraer número y formatear con dos decimales
-        const match = totalTexto.match(/USD\$ ([0-9.]+)/);
-        const total = match ? parseFloat(match[1]).toFixed(2) : "0.00";
-
-        // Enviar el total al backend
-        const response = await fetch("/create-order", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ total })
-        });
-
-        if (!response.ok) {
-          console.error("❌ Error al crear la orden:", response.statusText);
-          alert("❌ Error al crear la orden de pago");
-          return;
+    document.addEventListener("DOMContentLoaded", () => {
+      paypal.Buttons({
+        createOrder: async () => {
+          const totalTexto = document.getElementById("carritoTotal").textContent;
+          const match = totalTexto.match(/USD\$ ([0-9.]+)/);
+          const total = match ? parseFloat(match[1]).toFixed(2) : "0.00";
+          const response = await fetch("/create-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ total })
+          });
+          if (!response.ok) {
+            if (typeof showModal === "function") showModal("Error al crear la orden de pago", "error");
+            return;
+          }
+          const order = await response.json();
+          return order.id;
+        },
+        onApprove: async (data) => {
+          const response = await fetch("/capture-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ orderID: data.orderID })
+          });
+          if (!response.ok) {
+            if (typeof showModal === "function") showModal("Error al capturar el pago", "error");
+            return;
+          }
+          const capture = await response.json();
+          if (typeof showModal === "function") showModal("¡Pago realizado con éxito!", "success");
+          if (typeof limpiarCarritoTrasPago === "function") limpiarCarritoTrasPago();
+        },
+        onError: (err) => {
+          if (typeof showModal === "function") showModal("Error en el proceso de pago", "error");
         }
-
-        const order = await response.json();
-        return order.id;
-      },
-      onApprove: async (data) => {
-        const response = await fetch("/capture-order", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderID: data.orderID })
-        });
-
-        if (!response.ok) {
-          console.error("❌ Error al capturar el pago:", response.statusText);
-          alert("❌ Error al capturar el pago");
-          return;
-        }
-
-        const capture = await response.json();
-        alert("✅ Pago realizado con éxito");
-        console.log(capture);
-
-        // Vaciar carrito después del pago
-        localStorage.removeItem("carrito");
-        document.getElementById("carritoLista").innerHTML = "";
-        document.getElementById("carritoTotal").textContent = "Total: USD$ 0.00 (0 productos)";
-      },
-      onError: (err) => {
-        console.error("❌ Error en PayPal:", err);
-        alert("❌ Error en el pago");
-      }
-    }).render("#paypal-button-container");
+      }).render("#paypal-button-container");
+    });
   </script>
 </body>
 </html>
